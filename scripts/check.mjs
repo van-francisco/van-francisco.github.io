@@ -47,7 +47,15 @@ for (const [file, html] of documents) {
 const home = documents.get('index.html');
 check((home.match(/class="project-card /g) || []).length === 2, 'Home must feature exactly two projects');
 check(home.includes('Educational App Creator'), 'Home is missing the professional identity');
-check(!/Anki|advanced statistics|matching activities|reading exercises|listening exercises/i.test(documents.get('kotonoha.html')), 'Kotonoha includes unverified future features');
+const kotonoha = documents.get('kotonoha.html');
+check(!/Anki|advanced statistics|matching activities|reading exercises|listening exercises/i.test(kotonoha), 'Kotonoha includes unverified future features');
+const requiredCaptures = ['notebook', 'details', 'editor', 'review-question', 'review-answer'];
+for (const view of requiredCaptures) {
+  const src = `assets/kotonoha-${view}.jpg`;
+  check(kotonoha.includes(`src="${src}"`) && kotonoha.includes(`href="${src}"`), `Kotonoha: missing image or full-size link for ${view}`);
+}
+check(home.includes('src="assets/kotonoha-notebook.jpg"'), 'Home: missing Kotonoha application preview');
+check(kotonoha.includes('property="og:image" content="https://van-francisco.github.io/assets/kotonoha-notebook.jpg"'), 'Kotonoha: social preview does not use its application image');
 check((await fs.readdir(path.join(root, 'assets'))).every(file => !file.startsWith('workbook_')), 'Unused curriculum assets remain');
 await fs.access(path.join(root, '.nojekyll'));
 console.log(JSON.stringify({pages: pages.length, referencesChecked: references, imageElements: images, featuredProjects: 2, problems}, null, 2));
