@@ -31,7 +31,9 @@
       const game = document.createElement('iframe');
       game.title = document.title;
       game.allow = 'autoplay; fullscreen';
-      game.src = '/every-attempt-remains/' + (location.hash === '#memoir' ? '#memoir' : '');
+      const chapter = new URLSearchParams(location.search).get('chapter');
+      const entry = location.hash === '#memoir' ? '#memoir' : chapter === '7' ? '?chapter=7' : '';
+      game.src = '/every-attempt-remains/' + entry;
       document.body.append(game);
     </script>
     <noscript>
