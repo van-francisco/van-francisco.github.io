@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#050e20">
+    <title>AFTERLIGHT: A Letter to My Daughter</title>
+    <meta name="apple-mobile-web-app-title" content="AFTERLIGHT">
+    <meta name="description" content="Parry stars on a moonlit road through eight chapters of a father’s letter to his daughter, or read the illustrated letter at your own pace.">
+    <link rel="canonical" href="https://van-francisco.github.io/afterlight-a-letter-to-my-daughter/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://van-francisco.github.io/afterlight-a-letter-to-my-daughter/">
+    <meta property="og:title" content="AFTERLIGHT: A Letter to My Daughter">
+    <meta property="og:description" content="Parry stars on a moonlit road through eight chapters of a father’s letter to his daughter, or read the illustrated letter at your own pace.">
+    <meta property="og:image" content="https://van-francisco.github.io/every-attempt-remains/share.jpg">
+    <meta property="og:image:alt" content="A father and daughter stand together on a moonlit road.">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="/every-attempt-remains/star.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/every-attempt-remains/apple-touch-icon.png">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <style>
+      html, body, iframe { width: 100%; height: 100%; margin: 0; border: 0; background: #050e20; }
+      iframe { display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- The game has its own Pages deployment. Always play its current release. -->
+    <script>
+      const game = document.createElement('iframe');
+      game.title = document.title;
+      game.allow = 'autoplay; fullscreen';
+      game.src = '/every-attempt-remains/' + (location.hash === '#memoir' ? '#memoir' : '');
+      document.body.append(game);
+    </script>
+    <noscript>
+      <iframe title="AFTERLIGHT: A Letter to My Daughter" src="/every-attempt-remains/#memoir"></iframe>
+    </noscript>
+  </body>
+</html>
